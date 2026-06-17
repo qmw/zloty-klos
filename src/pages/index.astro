@@ -1,0 +1,991 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const navLinks = [
+  { label: "O piekarni", href: "#o-piekarni" },
+  { label: "Oferta", href: "#oferta" },
+  { label: "Galeria", href: "#galeria" },
+  { label: "Gdzie kupić", href: "#gdzie-kupic" },
+  { label: "Zamówienia", href: "#zamowienia" },
+  { label: "Kontakt", href: "#kontakt" },
+];
+
+const products = [
+  {
+    category: "Chleby na zakwasie",
+    icon: "🌾",
+    items: [
+      { name: "Chleb żytni razowy", weight: "700 g", price: "16 zł", desc: "Klasyk na żytnim zakwasie, ciemna skórka, gęsty miękisz." },
+      { name: "Chleb pszenny na zakwasie", weight: "600 g", price: "15 zł", desc: "Jasny, lekki, z delikatną kwasowością i chrupiącą skórką." },
+      { name: "Chleb wieloziarnisty", weight: "750 g", price: "18 zł", desc: "Mieszanka ziaren: słonecznik, siemię, sezam, len." },
+      { name: "Chleb orkiszowy", weight: "650 g", price: "19 zł", desc: "Na mące orkiszowej, bogaty w minerały i smak." },
+    ],
+  },
+  {
+    category: "Bułki i pieczywo",
+    icon: "🥐",
+    items: [
+      { name: "Bułki pszenne (6 szt.)", weight: "420 g", price: "9 zł", desc: "Miękkie, puszyste, idealne na śniadanie." },
+      { name: "Bułki grahamki (6 szt.)", weight: "480 g", price: "10 zł", desc: "Razowe, sycące, z chrupiącą skórką." },
+      { name: "Bagietka wiejska", weight: "280 g", price: "7 zł", desc: "Długo fermentowana, krucha, aromatyczna." },
+      { name: "Rogale maślane (4 szt.)", weight: "300 g", price: "12 zł", desc: "Delikatne, warstwowe rogale na maśle." },
+    ],
+  },
+  {
+    category: "Słodkie wypieki",
+    icon: "🧁",
+    items: [
+      { name: "Drożdżówka z serem", weight: "130 g", price: "6 zł", desc: "Miękkie ciasto, twarożek waniliowy, lukier." },
+      { name: "Makowiec zawijany", weight: "80 g / kawałek", price: "7 zł", desc: "Bogaty mak z rodzynkami i skórką pomarańczową." },
+      { name: "Szarlotka wiejska", weight: "120 g / kawałek", price: "8 zł", desc: "Kruche ciasto, jabłka z cynamonem, kruszonka." },
+      { name: "Sernik klasyczny", weight: "100 g / kawałek", price: "9 zł", desc: "Na twarogu wiejskim, delikatny, kremowy." },
+    ],
+  },
+  {
+    category: "Ciasta na zamówienie",
+    icon: "🎂",
+    items: [
+      { name: "Tort owocowy (Ø 22 cm)", weight: "ok. 1,5 kg", price: "od 160 zł", desc: "Biszkopt, śmietana, świeże owoce — według wyboru." },
+      { name: "Tort weselny (Ø 26 cm)", weight: "ok. 2,5 kg", price: "od 280 zł", desc: "Wielopiętrowy, dowolny motyw dekoracji." },
+      { name: "Makowiec świąteczny", weight: "750 g", price: "45 zł", desc: "Tradycyjna receptura, dostępny od listopada." },
+      { name: "Ciasto na imprezę (blachowe)", weight: "ok. 1,8 kg", price: "od 95 zł", desc: "Dowolny rodzaj: czekoladowe, serowe, owocowe." },
+    ],
+  },
+];
+
+const galleryPhotos = [
+  {
+    src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+    alt: "Świeże chleby na zakwasie",
+    thumb: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=75",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=800&q=80",
+    alt: "Chleb żytni — przekrój",
+    thumb: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=400&q=75",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+    alt: "Słodkie wypieki i ciasteczka",
+    thumb: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=75",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?auto=format&fit=crop&w=800&q=80",
+    alt: "Pieczenie w piecu chlebowym",
+    thumb: "https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?auto=format&fit=crop&w=400&q=75",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1620921591947-00e6f8e4def2?auto=format&fit=crop&w=800&q=80",
+    alt: "Bułki i rogale",
+    thumb: "https://images.unsplash.com/photo-1620921591947-00e6f8e4def2?auto=format&fit=crop&w=400&q=75",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=800&q=80",
+    alt: "Krojenie świeżego chleba",
+    thumb: "https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=400&q=75",
+  },
+];
+
+const shops = [
+  {
+    name: "Piekarnia — lokal główny",
+    address: "ul. Zbożowa 14, 30-120 Kraków",
+    hours: [
+      "Pon–Pt: 6:00–19:00",
+      "Sobota: 6:00–15:00",
+      "Niedziela: 7:00–13:00",
+    ],
+    icon: "🏪",
+  },
+  {
+    name: "Stoisko — Hala Targowa",
+    address: "ul. Targowa 3, Kraków (stoisko B-12)",
+    hours: [
+      "Pon–Pt: 7:00–17:00",
+      "Sobota: 7:00–14:00",
+      "Niedziela: zamknięte",
+    ],
+    icon: "🛒",
+  },
+  {
+    name: "Dostawa do domu",
+    address: "Kraków i okolice (do 20 km)",
+    hours: [
+      "Pon–Pt: dostawa 7:00–12:00",
+      "Zamówienia do godz. 20:00 dnia poprzedniego",
+      "Min. zamówienie: 30 zł",
+    ],
+    icon: "🚐",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Marta K.",
+    text: "Chleb żytni z tej piekarni to coś wyjątkowego. Kupuję tu od lat i nie wyobrażam sobie poranku bez ich pieczywa.",
+    stars: 5,
+  },
+  {
+    name: "Tomasz W.",
+    text: "Zamówiłem tort weselny — był piękny i pyszny. Wszyscy goście pytali skąd. Polecam z całego serca!",
+    stars: 5,
+  },
+  {
+    name: "Agnieszka L.",
+    text: "Drożdżówki jak u babci. Ciepłe, pachnące, z prawdziwym serem. Dzieci mogą je jeść na śniadanie i na podwieczorek.",
+    stars: 5,
+  },
+];
+---
+
+<Layout>
+  <!-- NAV -->
+  <header
+    id="nav"
+    class="fixed left-0 right-0 z-50 transition-all duration-300"
+    style="background: transparent;"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group">
+          <span class="text-2xl">🌾</span>
+          <div>
+            <div
+              class="font-display font-bold text-lg leading-tight"
+              style="color: var(--color-brown);"
+            >
+              Złoty Kłos
+            </div>
+            <div
+              class="text-xs font-body tracking-widest uppercase"
+              style="color: var(--color-gold);"
+            >
+              Piekarnia &amp; Cukiernia
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden lg:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="font-body text-sm font-500 transition-colors duration-200 hover:opacity-80"
+              style="color: var(--color-brown);"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="#zamowienia"
+            class="px-5 py-2 rounded-full font-body font-600 text-sm transition-all duration-200 hover:scale-105"
+            style="background: var(--color-brown); color: var(--color-cream);"
+          >
+            Zamów
+          </a>
+        </nav>
+
+        <!-- Mobile burger -->
+        <button
+          id="burger"
+          class="lg:hidden p-2 rounded-md"
+          style="color: var(--color-brown);"
+          aria-label="Otwórz menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div
+      id="mobile-menu"
+      class="hidden lg:hidden border-t"
+      style="background: var(--color-cream); border-color: var(--color-gold);"
+    >
+      <div class="px-4 py-4 flex flex-col gap-3">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-body text-base font-500 py-1 transition-colors"
+            style="color: var(--color-brown);"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a
+          href="#zamowienia"
+          class="mt-2 px-5 py-2 rounded-full font-body font-600 text-center transition-all"
+          style="background: var(--color-brown); color: var(--color-cream);"
+        >
+          Zamów
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section
+    id="hero"
+    class="relative min-h-screen flex items-center overflow-hidden"
+    style="background: var(--color-dark);"
+  >
+    <!-- Background image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80"
+        alt="Świeże chleby na zakwasie"
+        class="w-full h-full object-cover"
+        style="opacity: 0.55;"
+      />
+      <!-- Gradient overlay -->
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(135deg, rgba(44,34,24,0.85) 0%, rgba(107,68,35,0.6) 50%, rgba(44,34,24,0.75) 100%);"
+      ></div>
+      <!-- Warm bottom fade -->
+      <div
+        class="absolute bottom-0 left-0 right-0 h-40"
+        style="background: linear-gradient(to top, var(--color-cream), transparent);"
+      ></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24">
+      <div class="max-w-2xl">
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-body font-600 tracking-widest uppercase mb-6"
+          style="background: color-mix(in srgb, var(--color-gold) 20%, transparent); color: var(--color-gold-light); border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);"
+        >
+          <span>🌾</span> Tradycja od 1987 roku
+        </div>
+
+        <h1
+          class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-tight mb-6"
+          style="color: var(--color-cream);"
+        >
+          Pieczywo<br />
+          <span style="color: var(--color-gold);">prosto z serca</span>
+        </h1>
+
+        <p
+          class="font-body font-300 text-lg sm:text-xl leading-relaxed mb-4"
+          style="color: color-mix(in srgb, var(--color-cream) 85%, transparent);"
+        >
+          Każdy bochenek wypiekamy na naturalnym zakwasie, z mąki od lokalnych
+          rolników. Bez konserwantów, bez pośpiechu — z pasją przekazywaną
+          z pokolenia na pokolenie.
+        </p>
+
+        <p
+          class="font-body font-400 text-base mb-10"
+          style="color: var(--color-gold-light);"
+        >
+          Kraków, ul. Zbożowa 14 · Czynne od 6:00
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="#zamowienia"
+            class="px-8 py-3.5 rounded-full font-body font-700 text-base transition-all duration-200 hover:scale-105 hover:shadow-xl"
+            style="background: var(--color-gold); color: var(--color-dark);"
+          >
+            Zamów teraz →
+          </a>
+          <a
+            href="#oferta"
+            class="px-8 py-3.5 rounded-full font-body font-600 text-base transition-all duration-200 hover:scale-105"
+            style="border: 2px solid var(--color-cream); color: var(--color-cream);"
+          >
+            Nasza oferta
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 animate-bounce"
+      style="color: var(--color-gold);"
+    >
+      <span class="font-body text-xs tracking-widest uppercase">Odkryj</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- O PIEKARNI -->
+  <section id="o-piekarni" class="py-24 relative overflow-hidden" style="background: var(--color-warm-white);">
+    <!-- Decorative wheat pattern -->
+    <div
+      class="absolute top-0 right-0 w-64 h-64 opacity-5"
+      style="background: radial-gradient(circle, var(--color-gold) 0%, transparent 70%);"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center mb-16 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Nasza historia
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-4" style="color: var(--color-dark);">
+          O piekarni
+        </h2>
+        <div class="wheat-divider max-w-xs">
+          <span class="text-xl">🌾</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Image -->
+        <div class="reveal-left relative">
+          <div
+            class="rounded-2xl overflow-hidden shadow-2xl"
+            style="background: var(--color-cream-dark);"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+              alt="Piekarz przy pracy"
+              class="w-full h-80 lg:h-96 object-cover"
+            />
+          </div>
+          <!-- Floating badge -->
+          <div
+            class="absolute -bottom-5 -right-5 w-28 h-28 rounded-full flex flex-col items-center justify-center text-center shadow-xl"
+            style="background: var(--color-gold); color: var(--color-dark);"
+          >
+            <span class="font-display font-bold text-3xl leading-none">37</span>
+            <span class="font-body text-xs font-600 uppercase tracking-wide leading-tight">lat<br/>tradycji</span>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal-right space-y-6">
+          <h3 class="font-display font-bold text-3xl" style="color: var(--color-brown);">
+            Trzy pokolenia smaku i rzemiosła
+          </h3>
+          <p class="font-body font-400 text-base leading-relaxed" style="color: var(--color-dark); opacity: 0.85;">
+            Piekarnia Złoty Kłos powstała w 1987 roku z pasji Jana Kowalczyka
+            do prawdziwego piekarstwa. Dziś jego wnuczka, Zofia, kontynuuje
+            tradycję — miesząc ciasto własnymi rękami i dbając o każdy detal.
+          </p>
+          <p class="font-body font-400 text-base leading-relaxed" style="color: var(--color-dark); opacity: 0.85;">
+            Nasz zakwas żytni ma już <strong>ponad 15 lat</strong>. Każdego dnia
+            go dokarmiamy, bo to on nadaje chlebowi ten charakterystyczny smak
+            — lekko kwaskowaty, głęboki, trwały. Nie używamy ulepszaczy ani
+            sztucznych dodatków.
+          </p>
+          <p class="font-body font-400 text-base leading-relaxed" style="color: var(--color-dark); opacity: 0.85;">
+            Mąkę dostarczają nam małe młyny z Małopolski. Woda pochodzi
+            z Krakowa. Drewno do pieca — z podkrakowskich sadów. To dlatego
+            nasz chleb smakuje jak „od babci".
+          </p>
+
+          <!-- Badges -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            {["🌿 Bez konserwantów", "🌾 Lokalny zakwas", "🔥 Piec kamienny", "🥛 Naturalne składniki"].map((badge) => (
+              <span
+                class="px-3 py-1.5 rounded-full text-sm font-body font-500"
+                style="background: color-mix(in srgb, var(--color-gold) 15%, transparent); color: var(--color-brown); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);"
+              >
+                {badge}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div
+        class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 reveal-stagger"
+      >
+        {[
+          { num: "37", unit: "lat", label: "tradycji" },
+          { num: "15+", unit: "lat", label: "zakwas" },
+          { num: "40+", unit: "rodzajów", label: "pieczywa" },
+          { num: "500+", unit: "klientów", label: "tygodniowo" },
+        ].map((stat) => (
+          <div
+            class="text-center p-6 rounded-xl"
+            style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);"
+          >
+            <div class="font-display font-bold text-4xl" style="color: var(--color-gold);">{stat.num}</div>
+            <div class="font-body text-sm font-600" style="color: var(--color-brown);">{stat.unit}</div>
+            <div class="font-body text-xs" style="color: var(--color-dark); opacity: 0.6;">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="oferta" class="py-24" style="background: var(--color-cream);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Co pieczemy
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-4" style="color: var(--color-dark);">
+          Nasza oferta
+        </h2>
+        <div class="wheat-divider max-w-xs">
+          <span class="text-xl">🌾</span>
+        </div>
+        <p class="mt-4 font-body text-base max-w-xl mx-auto" style="color: var(--color-dark); opacity: 0.7;">
+          Ceny aktualne na sezon letni 2025. Produkty dostępne codziennie od otwarcia — do wyczerpania wypieków.
+        </p>
+      </div>
+
+      {products.map((cat, catIdx) => (
+        <div class={`mb-16 reveal`} style={`transition-delay: ${catIdx * 0.1}s;`}>
+          <!-- Category header -->
+          <div class="flex items-center gap-3 mb-8">
+            <span class="text-3xl">{cat.icon}</span>
+            <h3 class="font-display font-bold text-2xl" style="color: var(--color-brown);">
+              {cat.category}
+            </h3>
+            <div class="flex-1 h-px ml-2" style="background: linear-gradient(90deg, var(--color-gold), transparent);"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {cat.items.map((item) => (
+              <div
+                class="card-hover rounded-xl p-5 flex flex-col gap-3"
+                style="background: var(--color-warm-white); border: 1px solid color-mix(in srgb, var(--color-gold) 20%, transparent);"
+              >
+                <div class="flex justify-between items-start gap-2">
+                  <h4 class="font-display font-600 text-base leading-tight" style="color: var(--color-dark);">
+                    {item.name}
+                  </h4>
+                  <span
+                    class="shrink-0 font-body font-700 text-sm px-2 py-0.5 rounded-full"
+                    style="background: var(--color-gold); color: var(--color-dark);"
+                  >
+                    {item.price}
+                  </span>
+                </div>
+                <p class="font-body text-sm leading-relaxed flex-1" style="color: var(--color-dark); opacity: 0.7;">
+                  {item.desc}
+                </p>
+                <div class="font-body text-xs" style="color: var(--color-brown); opacity: 0.8;">
+                  {item.weight}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <!-- CTA banner -->
+      <div
+        class="reveal mt-8 rounded-2xl p-8 text-center"
+        style="background: linear-gradient(135deg, var(--color-brown) 0%, var(--color-dark) 100%);"
+      >
+        <p class="font-display font-bold text-2xl mb-2" style="color: var(--color-cream);">
+          Nie widzisz tego, czego szukasz?
+        </p>
+        <p class="font-body text-base mb-6" style="color: color-mix(in srgb, var(--color-cream) 75%, transparent);">
+          Przyjmujemy indywidualne zamówienia — chleby bezglutenowe, tematyczne torty, pakiety na eventy.
+        </p>
+        <a
+          href="#zamowienia"
+          class="inline-block px-8 py-3 rounded-full font-body font-700 text-base transition-all duration-200 hover:scale-105"
+          style="background: var(--color-gold); color: var(--color-dark);"
+        >
+          Zapytaj o zamówienie →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria" class="py-24" style="background: var(--color-cream-dark);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Zapraszamy
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-4" style="color: var(--color-dark);">
+          Galeria
+        </h2>
+        <div class="wheat-divider max-w-xs">
+          <span class="text-xl">🌾</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 reveal-stagger">
+        {galleryPhotos.map((photo) => (
+          <div
+            class="gallery-item cursor-pointer group relative rounded-xl overflow-hidden aspect-square"
+            style="background: var(--color-cream);"
+            data-src={photo.src}
+          >
+            <img
+              src={photo.thumb}
+              alt={photo.alt}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+              style="background: color-mix(in srgb, var(--color-dark) 50%, transparent);"
+            >
+              <span class="font-body text-sm font-500" style="color: var(--color-cream);">
+                {photo.alt}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div
+    id="lightbox"
+    class="hidden fixed inset-0 z-50 items-center justify-center p-4"
+    style="background: rgba(44,34,24,0.92);"
+  >
+    <button
+      id="lightbox-close"
+      class="absolute top-4 right-4 p-2 rounded-full transition-colors"
+      style="color: var(--color-cream);"
+      aria-label="Zamknij"
+    >
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <img
+      id="lightbox-img"
+      src=""
+      alt="Powiększone zdjęcie"
+      class="max-w-4xl max-h-screen w-full object-contain rounded-xl shadow-2xl"
+    />
+  </div>
+
+  <!-- OPINIE -->
+  <section class="py-20" style="background: var(--color-brown);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Mówią o nas
+        </p>
+        <h2 class="font-display font-bold text-3xl" style="color: var(--color-cream);">
+          Opinie klientów
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 reveal-stagger">
+        {testimonials.map((t) => (
+          <div
+            class="rounded-xl p-6 flex flex-col gap-4"
+            style="background: color-mix(in srgb, var(--color-dark) 30%, transparent); border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);"
+          >
+            <div class="flex gap-1">
+              {Array.from({ length: t.stars }).map(() => (
+                <span style="color: var(--color-gold);">★</span>
+              ))}
+            </div>
+            <p class="font-body font-300 text-base leading-relaxed italic" style="color: color-mix(in srgb, var(--color-cream) 90%, transparent);">
+              „{t.text}"
+            </p>
+            <p class="font-body font-600 text-sm" style="color: var(--color-gold);">
+              — {t.name}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GDZIE KUPIĆ / GODZINY / DOSTAWA -->
+  <section id="gdzie-kupic" class="py-24" style="background: var(--color-warm-white);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Gdzie nas znaleźć
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-4" style="color: var(--color-dark);">
+          Gdzie kupić i dostawa
+        </h2>
+        <div class="wheat-divider max-w-xs">
+          <span class="text-xl">🌾</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 reveal-stagger">
+        {shops.map((shop) => (
+          <div
+            class="card-hover rounded-2xl p-7 flex flex-col gap-4"
+            style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);"
+          >
+            <div class="text-4xl">{shop.icon}</div>
+            <h3 class="font-display font-bold text-xl" style="color: var(--color-brown);">
+              {shop.name}
+            </h3>
+            <p class="font-body text-sm" style="color: var(--color-dark); opacity: 0.75;">
+              {shop.address}
+            </p>
+            <div class="mt-auto space-y-1">
+              {shop.hours.map((h) => (
+                <p class="font-body text-sm" style="color: var(--color-dark); opacity: 0.8;">
+                  {h}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Delivery info -->
+      <div
+        class="mt-12 reveal p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center gap-4"
+        style="background: color-mix(in srgb, var(--color-gold) 12%, transparent); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);"
+      >
+        <span class="text-3xl shrink-0">🚲</span>
+        <div>
+          <p class="font-display font-600 text-lg" style="color: var(--color-brown);">
+            Dostawa rowerem w centrum Krakowa
+          </p>
+          <p class="font-body text-sm mt-1" style="color: var(--color-dark); opacity: 0.75;">
+            Dla zamówień od 50 zł dowozimy rowerem kurierskim w centrum Krakowa — gratis! Poza centrum 9 zł.
+            Zamówienia przyjmujemy telefonicznie lub przez formularz poniżej.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZAMÓWIENIA -->
+  <section id="zamowienia" class="py-24" style="background: var(--color-cream);">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Złóż zamówienie
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-4" style="color: var(--color-dark);">
+          Zamów z wyprzedzeniem
+        </h2>
+        <div class="wheat-divider max-w-xs">
+          <span class="text-xl">🌾</span>
+        </div>
+        <p class="mt-4 font-body text-base" style="color: var(--color-dark); opacity: 0.7;">
+          Zamówienia na chleby: min. 1 dzień wcześniej. Torty i ciasta na zamówienie: min. 5 dni wcześniej.
+        </p>
+      </div>
+
+      <form
+        class="reveal rounded-2xl p-8 sm:p-10 space-y-6"
+        style="background: var(--color-warm-white); border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);"
+        onsubmit="handleSubmit(event)"
+      >
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label
+              class="block font-body font-600 text-sm mb-2"
+              style="color: var(--color-brown);"
+            >
+              Imię i nazwisko *
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Jan Kowalski"
+              class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all duration-200 focus:ring-2"
+              style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); color: var(--color-dark); --tw-ring-color: var(--color-gold);"
+            />
+          </div>
+          <div>
+            <label
+              class="block font-body font-600 text-sm mb-2"
+              style="color: var(--color-brown);"
+            >
+              Telefon *
+            </label>
+            <input
+              type="tel"
+              required
+              placeholder="+48 500 000 000"
+              class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all duration-200 focus:ring-2"
+              style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); color: var(--color-dark); --tw-ring-color: var(--color-gold);"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            class="block font-body font-600 text-sm mb-2"
+            style="color: var(--color-brown);"
+          >
+            Adres e-mail
+          </label>
+          <input
+            type="email"
+            placeholder="jan@email.pl"
+            class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all duration-200 focus:ring-2"
+            style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); color: var(--color-dark); --tw-ring-color: var(--color-gold);"
+          />
+        </div>
+
+        <div>
+          <label
+            class="block font-body font-600 text-sm mb-2"
+            style="color: var(--color-brown);"
+          >
+            Data odbioru / dostawy *
+          </label>
+          <input
+            type="date"
+            required
+            class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all duration-200 focus:ring-2"
+            style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); color: var(--color-dark); --tw-ring-color: var(--color-gold);"
+          />
+        </div>
+
+        <div>
+          <label
+            class="block font-body font-600 text-sm mb-2"
+            style="color: var(--color-brown);"
+          >
+            Sposób odbioru
+          </label>
+          <select
+            class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all duration-200 focus:ring-2"
+            style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); color: var(--color-dark); --tw-ring-color: var(--color-gold);"
+          >
+            <option>Odbiór osobisty — ul. Zbożowa 14</option>
+            <option>Dostawa pod adres (Kraków)</option>
+            <option>Stoisko — Hala Targowa</option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            class="block font-body font-600 text-sm mb-2"
+            style="color: var(--color-brown);"
+          >
+            Treść zamówienia *
+          </label>
+          <textarea
+            required
+            rows="5"
+            placeholder="np. 2× chleb żytni razowy, 1× tort owocowy (Ø 22 cm) z truskawkami, napis 'Urodziny Marysi'…"
+            class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all duration-200 focus:ring-2 resize-none"
+            style="background: var(--color-cream); border: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); color: var(--color-dark); --tw-ring-color: var(--color-gold);"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 rounded-xl font-body font-700 text-base transition-all duration-200 hover:scale-105 hover:shadow-lg"
+          style="background: var(--color-brown); color: var(--color-cream);"
+        >
+          Wyślij zamówienie →
+        </button>
+
+        <p class="text-center font-body text-xs" style="color: var(--color-dark); opacity: 0.5;">
+          Skontaktujemy się w ciągu 4 godzin (w godzinach otwarcia) w celu potwierdzenia.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- KONTAKT + MAPA -->
+  <section id="kontakt" class="py-24" style="background: var(--color-warm-white);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <p class="font-body font-600 text-sm tracking-widest uppercase mb-3" style="color: var(--color-gold);">
+          Dojazd i kontakt
+        </p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-4" style="color: var(--color-dark);">
+          Kontakt
+        </h2>
+        <div class="wheat-divider max-w-xs">
+          <span class="text-xl">🌾</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Contact info -->
+        <div class="reveal-left space-y-6">
+          <h3 class="font-display font-bold text-2xl" style="color: var(--color-brown);">
+            Piekarnia Złoty Kłos
+          </h3>
+
+          <div class="space-y-4">
+            {[
+              { icon: "📍", label: "Adres", value: "ul. Zbożowa 14, 30-120 Kraków" },
+              { icon: "📞", label: "Telefon", value: "+48 12 345 67 89" },
+              { icon: "📱", label: "Komórka", value: "+48 601 234 567" },
+              { icon: "✉️", label: "E-mail", value: "kontakt@zloty-klos.pl" },
+              { icon: "🌐", label: "NIP", value: "123-456-78-90" },
+            ].map((item) => (
+              <div class="flex items-start gap-3">
+                <span class="text-xl mt-0.5 shrink-0">{item.icon}</span>
+                <div>
+                  <p class="font-body text-xs font-600 tracking-wide uppercase" style="color: var(--color-gold);">
+                    {item.label}
+                  </p>
+                  <p class="font-body text-base" style="color: var(--color-dark);">{item.value}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Social -->
+          <div class="pt-4">
+            <p class="font-body font-600 text-sm mb-3" style="color: var(--color-brown);">
+              Obserwuj nas
+            </p>
+            <div class="flex gap-3">
+              {[
+                { name: "Facebook", href: "#" },
+                { name: "Instagram", href: "#" },
+              ].map((s) => (
+                <a
+                  href={s.href}
+                  class="px-4 py-2 rounded-full font-body text-sm font-600 transition-all duration-200 hover:scale-105"
+                  style="background: var(--color-brown); color: var(--color-cream);"
+                >
+                  {s.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal-right rounded-2xl overflow-hidden shadow-xl" style="height: 380px; background: var(--color-cream-dark);">
+          <iframe
+            title="Mapa — Piekarnia Złoty Kłos, Kraków"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=19.93%2C50.05%2C19.97%2C50.08&layer=mapnik&marker=50.065%2C19.950"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer
+    class="py-12"
+    style="background: var(--color-dark); color: var(--color-cream);"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 mb-10">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl">🌾</span>
+            <div>
+              <div class="font-display font-bold text-xl" style="color: var(--color-cream);">
+                Złoty Kłos
+              </div>
+              <div class="text-xs font-body tracking-widest uppercase" style="color: var(--color-gold);">
+                Piekarnia &amp; Cukiernia
+              </div>
+            </div>
+          </div>
+          <p class="font-body font-300 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--color-cream) 60%, transparent);">
+            Rzemieślnicze wypieki na naturalnym zakwasie. Tradycja od 1987 roku.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-display font-600 text-base mb-4" style="color: var(--color-gold);">
+            Nawigacja
+          </h4>
+          <ul class="space-y-2">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="font-body text-sm transition-colors hover:opacity-80"
+                  style="color: color-mix(in srgb, var(--color-cream) 70%, transparent);"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <h4 class="font-display font-600 text-base mb-4" style="color: var(--color-gold);">
+            Godziny otwarcia
+          </h4>
+          <ul class="space-y-1.5">
+            {[
+              "Poniedziałek–Piątek: 6:00–19:00",
+              "Sobota: 6:00–15:00",
+              "Niedziela: 7:00–13:00",
+              "",
+              "📞 +48 12 345 67 89",
+            ].map((line) => (
+              line === ""
+                ? <li class="py-1"></li>
+                : <li class="font-body text-sm" style="color: color-mix(in srgb, var(--color-cream) 65%, transparent);">{line}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-px mb-6" style="background: color-mix(in srgb, var(--color-gold) 25%, transparent);"></div>
+
+      <!-- Bottom row -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body">
+        <p style="color: color-mix(in srgb, var(--color-cream) 45%, transparent);">
+          © 2025 Piekarnia Złoty Kłos. Wszelkie prawa zastrzeżone.
+        </p>
+        <!-- CREDIT OBOWIĄZKOWY -->
+        <a
+          href="https://stronainternetowa.biz"
+          target="_blank"
+          rel="noopener"
+          class="transition-colors hover:opacity-80"
+          style="color: color-mix(in srgb, var(--color-gold) 75%, transparent);"
+        >
+          Przykładowa strona zrobiona przez <strong>stronainternetowa.biz</strong>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--color-cream) 95%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--color-brown) 12%, transparent);
+    }
+
+    #nav.scrolled a[href="#"],
+    #nav.scrolled nav a {
+      color: var(--color-brown);
+    }
+  </style>
+
+  <script>
+    function handleSubmit(e: Event) {
+      e.preventDefault();
+      const btn = (e.target as HTMLFormElement).querySelector("button[type='submit']");
+      if (btn) {
+        btn.textContent = "✓ Zamówienie wysłane!";
+        (btn as HTMLButtonElement).disabled = true;
+      }
+    }
+    (window as unknown as Record<string, unknown>).handleSubmit = handleSubmit;
+  </script>
+</Layout>

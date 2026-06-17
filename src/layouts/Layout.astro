@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+interface Props { title?: string; description?: string; }
+const { title = "Piekarnia Złoty Kłos — Rzemieślnicze Wypieki", description = "Piekarnia Złoty Kłos — rzemieślnicze chleby na zakwasie, bułki, słodkie wypieki i ciasta na zamówienie. Tradycja, pasja i naturalny zakwas od pokoleń." } = Astro.props;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="antialiased">
+    <!-- PASEK DEMO U GÓRY (obowiązkowy) -->
+    <a id="promo-bar" href="https://stronainternetowa.biz" target="_blank" rel="noopener">Przykładowa strona od <strong>stronainternetowa.biz</strong></a>
+    <slot />
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-stagger").forEach((el) => io.observe(el));
+
+      const nav = document.getElementById("nav");
+      if (nav) {
+        const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+
+      const burger = document.getElementById("burger");
+      const mobileMenu = document.getElementById("mobile-menu");
+      burger?.addEventListener("click", () => mobileMenu?.classList.toggle("hidden"));
+      mobileMenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileMenu?.classList.add("hidden")));
+
+      // Gallery lightbox
+      const galleryItems = document.querySelectorAll(".gallery-item");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement;
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      galleryItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const src = (item as HTMLElement).dataset.src;
+          if (src && lightboxImg && lightbox) {
+            lightboxImg.src = src;
+            lightbox.classList.remove("hidden");
+            lightbox.classList.add("flex");
+          }
+        });
+      });
+
+      lightboxClose?.addEventListener("click", () => {
+        lightbox?.classList.add("hidden");
+        lightbox?.classList.remove("flex");
+      });
+
+      lightbox?.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.add("hidden");
+          lightbox.classList.remove("flex");
+        }
+      });
+    </script>
+  </body>
+</html>
