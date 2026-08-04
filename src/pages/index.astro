@@ -70,19 +70,19 @@ const galleryPhotos = [
     thumb: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=75",
   },
   {
-    src: "https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1772758631874-a0a0441393d4?auto=format&fit=crop&w=800&q=80",
     alt: "Pieczenie w piecu chlebowym",
-    thumb: "https://images.unsplash.com/photo-1549931319-a545dcf3bc7b?auto=format&fit=crop&w=400&q=75",
+    thumb: "https://images.unsplash.com/photo-1772758631874-a0a0441393d4?auto=format&fit=crop&w=400&q=75",
   },
   {
-    src: "https://images.unsplash.com/photo-1620921591947-00e6f8e4def2?auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1726418490645-f5b88d2f18ea?auto=format&fit=crop&w=800&q=80",
     alt: "Bułki i rogale",
-    thumb: "https://images.unsplash.com/photo-1620921591947-00e6f8e4def2?auto=format&fit=crop&w=400&q=75",
+    thumb: "https://images.unsplash.com/photo-1726418490645-f5b88d2f18ea?auto=format&fit=crop&w=400&q=75",
   },
   {
-    src: "https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1559811814-e2c57b5e69df?auto=format&fit=crop&w=800&q=80",
     alt: "Krojenie świeżego chleba",
-    thumb: "https://images.unsplash.com/photo-1607478900766-efe13248b125?auto=format&fit=crop&w=400&q=75",
+    thumb: "https://images.unsplash.com/photo-1559811814-e2c57b5e69df?auto=format&fit=crop&w=400&q=75",
   },
 ];
 
@@ -153,7 +153,7 @@ const testimonials = [
           <div>
             <div
               class="font-display font-bold text-lg leading-tight"
-              style="color: var(--color-brown);"
+              style="color: var(--nav-fg);"
             >
               Złoty Kłos
             </div>
@@ -172,7 +172,7 @@ const testimonials = [
             <a
               href={link.href}
               class="font-body text-sm font-500 transition-colors duration-200 hover:opacity-80"
-              style="color: var(--color-brown);"
+              style="color: var(--nav-fg);"
             >
               {link.label}
             </a>
@@ -190,7 +190,7 @@ const testimonials = [
         <button
           id="burger"
           class="lg:hidden p-2 rounded-md"
-          style="color: var(--color-brown);"
+          style="color: var(--nav-fg);"
           aria-label="Otwórz menu"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -964,16 +964,18 @@ const testimonials = [
   </footer>
 
   <style>
+    #nav {
+      /* Niescrollowany nav stoi na ciemnym zdjęciu hero — jasny kolor dla kontrastu */
+      --nav-fg: var(--color-cream);
+    }
+
     #nav.scrolled {
       background: color-mix(in srgb, var(--color-cream) 95%, transparent);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);
       box-shadow: 0 2px 12px color-mix(in srgb, var(--color-brown) 12%, transparent);
-    }
-
-    #nav.scrolled a[href="#"],
-    #nav.scrolled nav a {
-      color: var(--color-brown);
+      /* Po scrollu tło jest jasne (kremowe) — wracamy do brązu */
+      --nav-fg: var(--color-brown);
     }
   </style>
 
